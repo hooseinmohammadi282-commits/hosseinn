@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شماره کارت حسین محمدی</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(135deg, #f0f0f0, #ffffff, #e8e8e8);
+    overflow: hidden;
+}
+
+/* کارت شیشه‌ای */
+.card-container {
+    background: rgba(255,255,255,0.6);
+    border: 1px solid rgba(0,0,0,0.1);
+    backdrop-filter: blur(15px);
+    color: #222;
+    padding: 40px 60px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    text-align: center;
+    max-width: 380px;
+    width: 90%;
+    position: relative;
+    z-index: 2;
+}
+
+.name {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.bank {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: #444;
+}
+
+/* شماره کارت */
+.card-number {
+    font-size: 28px;
+    font-weight: bold;
+    font-family: 'Courier New', Courier, monospace;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #2575fc, #6a11cb, #f09819, #ff512f);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 25px;
+    animation: moveGradient 6s linear infinite;
+}
+@keyframes moveGradient {
+    0% {background-position:0% 50%;}
+    50% {background-position:100% 50%;}
+    100% {background-position:0% 50%;}
+}
+
+button {
+    padding: 14px 30px;
+    font-size: 16px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(90deg, #2575fc, #6a11cb);
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+button:hover {
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* ذرات الماس رنگین‌کمانی */
+.sparkle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff, transparent);
+    animation: sparkleMove 6s linear infinite, sparkleColor 3s linear infinite;
+    opacity: 0.9;
+    z-index: 1;
+}
+@keyframes sparkleMove {
+    0% { transform: translateY(0) translateX(0) scale(1); opacity: 1; }
+    50% { transform: translateY(-80px) translateX(30px) scale(1.3); opacity: 0.6; }
+    100% { transform: translateY(0) translateX(0) scale(1); opacity: 1; }
+}
+@keyframes sparkleColor {
+    0% {box-shadow: 0 0 12px #ff7bf2, 0 0 24px #7bdfff;}
+    25% {box-shadow: 0 0 12px #7bff8b, 0 0 24px #faff7b;}
+    50% {box-shadow: 0 0 12px #7bdfff, 0 0 24px #d07bff;}
+    75% {box-shadow: 0 0 12px #ffb27b, 0 0 24px #7bffed;}
+    100% {box-shadow: 0 0 12px #ff7bf2, 0 0 24px #7bdfff;}
+}
+
+/* پیام کپی کوچک و انیمیشنی */
+#copyMessage {
+    position: fixed;
+    bottom: 40px;
+    right: 50%;
+    transform: translateX(50%);
+    background: linear-gradient(90deg, #2575fc, #6a11cb);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 25px;
+    font-size: 14px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    z-index: 9999;
+}
+#copyMessage.show {
+    opacity: 1;
+    transform: translateX(50%) translateY(-10px);
+}
+
+@media (max-width: 500px) {
+    .card-container {padding: 30px 20px;}
+    .name {font-size: 22px;}
+    .card-number {font-size: 24px;}
+    button {padding: 12px 25px; font-size: 14px;}
+}
+</style>
+</head>
+<body>
+    <!-- کارت -->
+    <div class="card-container">
+        <div class="name">حسین محمدی</div>
+        <div class="bank">بانک مهر ایران</div>
+        <div class="card-number" id="cardNumber">6063 7312 2754 7768</div>
+        <button onclick="copyCard()">کپی شماره کارت</button>
+    </div>
+
+    <!-- ذرات الماس -->
+    <div id="sparkles"></div>
+
+    <!-- پیام کپی -->
+    <div id="copyMessage">کپی شد</div>
+
+<script>
+// کپی شماره کارت (با پیام کوچک انیمیشنی)
+function copyCard() {
+    const card = document.getElementById('cardNumber').innerText;
+    const tempInput = document.createElement('input');
+    tempInput.value = card;
+    document.body.appendChild(tempInput);
+    tempInput.select();
+    tempInput.setSelectionRange(0, 99999); 
+    document.execCommand('copy');
+    document.body.removeChild(tempInput);
+
+    // نمایش پیام کوچک
+    const msg = document.getElementById('copyMessage');
+    msg.classList.add('show');
+    setTimeout(() => {
+        msg.classList.remove('show');
+    }, 1500); // پیام بعد 1.5 ثانیه محو شود
+}
+
+// ساخت ذرات الماس
+function createSparkles() {
+    const sparkleContainer = document.getElementById('sparkles');
+    for (let i = 0; i < 25; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'sparkle';
+        sparkle.style.top = Math.random() * window.innerHeight + 'px';
+        sparkle.style.left = Math.random() * window.innerWidth + 'px';
+        sparkle.style.animationDuration = (4 + Math.random() * 4) + 's';
+        sparkleContainer.appendChild(sparkle);
+    }
+}
+createSparkles();
+</script>
+</body>
+</html>
